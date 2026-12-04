@@ -20,3 +20,7 @@ Thumbs.db
 # Env
 .env
 .env.local
+
+# Local review drafts — client-derived, never commit
+case-studies-draft.html
+REVIEW-case-studies.md
