@@ -122,15 +122,48 @@
 /* ---- client wall ---------------------------------------------------- */
 /* Cells stretch to a common height so the 1px dividers between them run the
    full height of the row; the mark is centred inside its own cell. */
-.luxe-clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: stretch; gap: 0; }
-.luxe-clients__cell { display: grid; place-items: center; padding: 34px 22px; border-right: 1px solid var(--luxe-rule-on-paper); }
-.luxe-clients__cell:last-child { border-right: 0; }
+/* The marks ride a sliding rail rather than a static wall. A grid forced the
+   column count to divide the number of marks evenly (an empty slot painted
+   as a solid block), so every new client meant re-tiling; a rail takes any
+   number. The track holds the full set TWICE and travels exactly -50%, so
+   the second copy arrives where the first began and the loop has no seam —
+   which holds only while the two halves stay character-for-character
+   identical. Add a mark to both halves or the loop jumps. */
+/* Full width of the band, not of the content column: a rail that stopped at
+   the column edge sliced the passing mark in half against a hard vertical
+   line, which reads as a clipping bug rather than as movement. The hairlines
+   that used to sit above and below as <hr> inside the column travel with it. */
+.luxe-clients { position: relative; overflow: hidden;
+  border-top: 1px solid var(--luxe-rule-on-paper); border-bottom: 1px solid var(--luxe-rule-on-paper); }
+/* The rail is wider than the band, so marks would otherwise be guillotined
+   mid-glyph at both edges. Fading the ends lets them enter and leave. */
+@supports (mask-image: linear-gradient(90deg, #000, transparent)) or (-webkit-mask-image: linear-gradient(90deg, #000, transparent)) {
+  .luxe-clients {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  }
+}
+.luxe-clients__track { display: flex; width: max-content; animation: luxe-marquee 52s linear infinite; }
+.luxe-clients:hover .luxe-clients__track { animation-play-state: paused; }
+@keyframes luxe-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.luxe-clients__cell { flex: 0 0 208px; display: grid; place-items: center; padding: 34px 26px;
+  border-right: 1px solid var(--luxe-rule-on-paper); }
 .luxe-clients img { max-height: 26px; max-width: 100%; width: auto; height: auto; object-fit: contain;
   filter: grayscale(1); opacity: 0.68; transition: opacity 190ms, filter 190ms; }
-/* The Sown Again mark ships in a 1920x1080 frame with generous internal
-   margin, so it reads small next to marks that are cropped tight. A modest
-   bump evens out the optical weight across the row. */
-.luxe-clients img.luxe-clients__img--inset { max-height: 38px; }
+/* Sown Again ships as a 1920x1080 frame with the wordmark inset, so capping
+   its HEIGHT shrinks the glyph far below the other marks: at 38px the
+   lettering renders about 14px tall against their 26px. Sized here by the
+   glyph's optical weight, not the frame's. */
+.luxe-clients img.luxe-clients__img--inset { max-height: 64px; }
+/* Stonewall Kitchen is a two-line lockup, so it needs more height than a
+   single wordmark before its second line becomes unreadable. */
+.luxe-clients img.luxe-clients__img--tall { max-height: 42px; }
+/* Sachin Babi was supplied white-on-transparent. It is a pure monochrome
+   mark, so inverting it yields the black version exactly — the same
+   treatment the design handoff used for the Museum of Graffiti and
+   Blacktie marks on light cells. */
+.luxe-clients img.luxe-clients__img--invert { filter: invert(1) grayscale(1); }
+.luxe-clients__cell:hover img.luxe-clients__img--invert { filter: invert(1); }
 .luxe-clients__cell:hover img { filter: grayscale(0); opacity: 1; }
 
 /* ---- pull quote ----------------------------------------------------- */
@@ -144,14 +177,23 @@
 .luxe .bx-hdr__link { color: rgba(251,250,248,0.72); }
 .luxe .bx-hdr__link:hover { color: var(--luxe-paper); }
 .luxe .bx-hdr--scrolled { background: rgba(6,17,28,0.88); border-bottom-color: var(--luxe-rule-on-ink); }
-.luxe .bx-hdr__brand img { filter: brightness(0) invert(1); }
+/* No filter on the wordmark: brightness(0) invert(1) flattened the green X
+   to white, and the green is the brand. The inverse asset is the same mark
+   with the lettering already drawn light, so the green survives on both the
+   transparent hero header and the dark scrolled backing. */
 
 @media (max-width: 720px) {
   .luxe-rail__cell { border-right: 0; border-bottom: 1px solid var(--luxe-rule-on-ink); padding-right: 0; }
   .luxe-rail--paper .luxe-rail__cell { border-bottom-color: var(--luxe-rule-on-paper); }
-  .luxe-clients__cell { border-right: 0; border-bottom: 1px solid var(--luxe-rule-on-paper); }
+  .luxe-clients__cell { flex-basis: 168px; padding: 26px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .luxe * { transition-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .luxe * { transition-duration: 0.01ms !important; }
+  /* Stopping the track leaves only the marks that fit the band, so the edge
+     fade would read as a bug rather than as motion. Drop it with the motion. */
+  .luxe-clients__track { animation: none; }
+  .luxe-clients { -webkit-mask-image: none; mask-image: none; }
+}
 
 /* The design system's green primary button fights the brass. Restyle just the
    header CTA inside the variant; the green stays the brand's action colour
