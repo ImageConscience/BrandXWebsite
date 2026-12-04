@@ -12,6 +12,7 @@ revised or thrown away without any risk to the live site.
 | Page | File |
 | --- | --- |
 | Home | `index.html` |
+| Home (luxe concept) | `index-luxe.html` |
 | Growth Marketing | `growth-marketing.html` |
 | How We Work | `how-we-work.html` |
 | Commerce Operations | `commerce-operations.html` |
@@ -23,13 +24,15 @@ revised or thrown away without any risk to the live site.
 
 ```
 public/previewsite/
-├── *.html                    the eight pages
+├── *.html                    the pages above
 ├── css/tokens.css            design-system tokens, vendored verbatim
 ├── css/site.css              component CSS extracted from the DS bundle, plus overrides
 ├── js/site.js                sticky-header state + the Formspree lead form
 └── assets/
-    ├── brandx-logo.png       wordmark (and -inverse for the navy footer)
-    ├── clients/              client marks for the home-page marquee
+    ├── brandx-logo.png       wordmark (and -inverse for the navy footer
+    │                         and the luxe header, which keeps the green mark)
+    ├── hero-field.svg        home-page hero backdrop, drawn in the plate idiom
+    ├── clients/              client marks for the home-page logo bands
     └── illustrations/        service-card plates (see below)
 ```
 
