@@ -120,7 +120,9 @@
 .luxe-link:hover { color: var(--luxe-brass-soft); border-bottom-color: var(--luxe-brass); }
 
 /* ---- client wall ---------------------------------------------------- */
-.luxe-clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: center; gap: 0; }
+/* Cells stretch to a common height so the 1px dividers between them run the
+   full height of the row; the mark is centred inside its own cell. */
+.luxe-clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: stretch; gap: 0; }
 .luxe-clients__cell { display: grid; place-items: center; padding: 34px 22px; border-right: 1px solid var(--luxe-rule-on-paper); }
 .luxe-clients__cell:last-child { border-right: 0; }
 .luxe-clients img { max-height: 26px; max-width: 100%; width: auto; height: auto; object-fit: contain;
