@@ -185,8 +185,8 @@
   /* Text */
   --text-primary: var(--bx-navy-900);
   --text-secondary: var(--bx-slate-600);
-  --text-muted: var(--bx-slate-500);
-  --text-faint: var(--bx-slate-400);
+  --text-muted: #5F6A76;
+  --text-faint: #656F7C;
   --text-inverse: var(--bx-paper);
   --text-inverse-secondary: rgba(251, 250, 248, 0.68);
   --text-accent: var(--bx-signal-600);

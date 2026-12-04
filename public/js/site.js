@@ -92,3 +92,20 @@
     }
   });
 })();
+
+/* Marquee pause control — WCAG 2.2.2. The band animates on its own for far
+   longer than five seconds, so it needs a control that works without a mouse.
+   State lives on the track as a class so CSS owns the actual pausing. */
+(function () {
+  var btn = document.querySelector('[data-marquee-toggle]');
+  var track = document.querySelector('.bx-marquee__track');
+  if (!btn || !track) return;
+
+  btn.addEventListener('click', function () {
+    var paused = track.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    // The label names the action the button will take next, which is what a
+    // screen reader should announce; aria-pressed carries the current state.
+    btn.textContent = paused ? 'Play' : 'Pause';
+  });
+})();

@@ -22,6 +22,9 @@ by a small Express app — no build step, no framework.
 | Case Studies | `public/case-studies.html` |
 | Who We Are | `public/about.html` |
 | Free Audit | `public/free-audit.html` |
+| Privacy Policy | `public/privacy-policy.html` |
+| Terms of Service | `public/terms-of-service.html` |
+| Accessibility | `public/accessibility.html` |
 
 ```
 public/
@@ -39,6 +42,15 @@ public/
 
 Internal links and asset paths are relative, so the site can be served from any
 path.
+
+## Accessibility
+
+The site targets WCAG 2.2 Level AA. Every page is checked with axe-core at
+desktop and phone widths, plus manual checks for what automated tooling cannot
+judge: keyboard order, focus visibility, a pause control for the moving logo
+band (2.2.2), reflow at 320px (1.4.10) and 24x24 target sizes (2.5.8). The
+public statement, including known gaps, is at `public/accessibility.html` —
+keep it honest when the site changes.
 
 ## Lead form
 
