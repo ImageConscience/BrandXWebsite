@@ -157,3 +157,31 @@ a.bx-svc { color: inherit; text-decoration: none; }
 
 /* Anchor jumps (the tool cards, the skip link) must clear the 72px sticky header. */
 [id] { scroll-margin-top: 88px; }
+
+/* ---- home hero backdrop --------------------------------------------- */
+/* The hero was a flat ink field. The backdrop is drawn in the same idiom as
+   the service plates — instrument grid, profit curve, measured moments — so
+   it reads as part of the system rather than as stock art. */
+.bx-hero { position: relative; }
+.bx-hero__field {
+  position: absolute; inset: 0; z-index: 0;
+  background: url('../assets/hero-field.svg') center right / cover no-repeat;
+}
+/* Text safety, not decoration: the headline column sits over near-solid ink
+   and the graphic is only allowed to surface on the right, where it passes
+   behind the stat rail. Without this the curve crosses the lead paragraph. */
+.bx-hero__scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(95deg, #0B1B2B 0%, #0B1B2B 26%, rgba(11,27,43,0.88) 46%, rgba(11,27,43,0.55) 68%, rgba(11,27,43,0.28) 100%),
+    linear-gradient(180deg, rgba(11,27,43,0.55) 0%, transparent 22%, transparent 72%, rgba(11,27,43,0.70) 100%);
+}
+.bx-hero__inner { position: relative; z-index: 2; }
+/* Measured, not guessed: the hero grid is auto-fit minmax(300px, 1fr) and
+   collapses to a single column at 680px. Below that the copy spans the full
+   width, so the graphic has nowhere safe to surface and drops to a trace. The
+   earlier 900px cut dimmed it while the two-column layout was still intact. */
+@media (max-width: 680px) {
+  .bx-hero__field { opacity: 0.5; background-position: center; }
+  .bx-hero__scrim { background: linear-gradient(180deg, rgba(11,27,43,0.86) 0%, rgba(11,27,43,0.78) 55%, rgba(11,27,43,0.92) 100%); }
+}

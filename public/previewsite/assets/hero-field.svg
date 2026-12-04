@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <!-- Instrument grid, in the same idiom as the service plates. -->
+    <pattern id="hfGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0v80" fill="none" stroke="#FBFAF8" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="hfArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C7724" stop-opacity="0.30"/>
+      <stop offset="0.42" stop-color="#3C7724" stop-opacity="0.09"/>
+      <stop offset="0.78" stop-color="#3C7724" stop-opacity="0.015"/>
+      <stop offset="1" stop-color="#3C7724" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hfLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#86B36C" stop-opacity="0.10"/>
+      <stop offset="0.45" stop-color="#86B36C" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#86B36C" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="hfGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3C7724" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#3C7724" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hfNode" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#86B36C" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#86B36C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#hfGrid)"/>
+  <ellipse cx="1240" cy="250" rx="560" ry="420" fill="url(#hfGlow)"/>
+
+  <!-- The flatter dashed trace is the channel-reported line; the solid one is
+       profit. The gap between them widening to the right is the whole pitch. -->
+  <path d="M-20 764 C 200 752 420 734 640 716 S 1080 680 1300 656 S 1520 638 1620 630"
+        fill="none" stroke="#FBFAF8" stroke-opacity="0.16" stroke-width="2"
+        stroke-dasharray="10 9" stroke-linecap="round"/>
+
+  <path d="M-20 720 C 160 700 260 652 420 612 S 700 560 860 470 S 1180 400 1300 300 S 1500 240 1620 196 L 1620 920 L -20 920 Z"
+        fill="url(#hfArea)"/>
+  <path d="M-20 720 C 160 700 260 652 420 612 S 700 560 860 470 S 1180 400 1300 300 S 1500 240 1620 196"
+        fill="none" stroke="url(#hfLine)" stroke-width="3" stroke-linecap="round"/>
+
+  <g>
+    <circle cx="420" cy="612" r="26" fill="url(#hfNode)"/>
+    <circle cx="420" cy="612" r="4.5" fill="#86B36C" fill-opacity="0.75"/>
+    <circle cx="860" cy="470" r="34" fill="url(#hfNode)"/>
+    <circle cx="860" cy="470" r="5.5" fill="#86B36C" fill-opacity="0.9"/>
+    <circle cx="1300" cy="300" r="44" fill="url(#hfNode)"/>
+    <circle cx="1300" cy="300" r="6.5" fill="#86B36C"/>
+  </g>
+
+  <!-- Two scan rules pick out the measured moments without drawing a full axis. -->
+  <path d="M860 470V900M1300 300V900" stroke="#86B36C" stroke-opacity="0.13" stroke-width="1"/>
+</svg>
